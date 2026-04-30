@@ -1,24 +1,21 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Cherish Jain — Legal Voice Assistant</title>
   <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Noto+Sans+Devanagari:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+
   <style>
     :root {
-      --gold: #c9a84c;
+      --gold:       #c9a84c;
       --gold-light: #f0d080;
-      --gold-pale: #f7ebb8;
-      --deep: #0d0a05;
-      --dark: #1a1408;
-      --mid: #2a1f08;
-      --text: #f5ecd7;
-      --text-muted: #b8a07a;
-      --red-accent: #8b1a1a;
-      --circle-size: 240px;
+      --deep:       #0d0a05;
+      --dark:       #1a1408;
+      --text:       #f5ecd7;
+      --muted:      #b8a07a;
+      --circle:     230px;
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
@@ -32,502 +29,412 @@
     /* ── BACKGROUND ── */
     .bg {
       position: fixed; inset: 0; z-index: 0;
-      background:
-        radial-gradient(ellipse 80% 60% at 50% 40%, #2a1a04 0%, #0d0a05 70%);
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, #251800 0%, #0d0a05 70%);
     }
     .bg::before {
       content: '';
       position: absolute; inset: 0;
       background-image:
-        repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px),
-        repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(201,168,76,0.03) 60px, rgba(201,168,76,0.03) 61px);
-    }
-    .bg::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+        repeating-linear-gradient(0deg, transparent, transparent 55px, rgba(201,168,76,.03) 55px, rgba(201,168,76,.03) 56px),
+        repeating-linear-gradient(90deg,transparent, transparent 55px, rgba(201,168,76,.03) 55px, rgba(201,168,76,.03) 56px);
     }
 
-    /* ── MANDALA DECORATION ── */
+    /* ── MANDALA ── */
     .mandala {
-      position: fixed;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 600px; height: 600px;
-      opacity: 0.06;
-      animation: spin 60s linear infinite;
-      z-index: 0;
-      pointer-events: none;
+      position: fixed; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 580px; height: 580px;
+      opacity: .055;
+      animation: rotateSlow 70s linear infinite;
+      z-index: 0; pointer-events: none;
     }
-    @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+    @keyframes rotateSlow { to { transform: translate(-50%,-50%) rotate(360deg); } }
 
     /* ── CORNER ORNAMENTS ── */
-    .ornament {
-      position: fixed;
-      width: 140px; height: 140px;
-      opacity: 0.18;
-      z-index: 1;
-      pointer-events: none;
-    }
-    .ornament-tl { top: 0; left: 0; }
-    .ornament-tr { top: 0; right: 0; transform: scaleX(-1); }
-    .ornament-bl { bottom: 0; left: 0; transform: scaleY(-1); }
-    .ornament-br { bottom: 0; right: 0; transform: scale(-1); }
+    .orn { position: fixed; width: 130px; height: 130px; opacity: .15; z-index: 1; pointer-events: none; }
+    .orn-tl { top:0; left:0; }
+    .orn-tr { top:0; right:0; transform: scaleX(-1); }
+    .orn-bl { bottom:0; left:0; transform: scaleY(-1); }
+    .orn-br { bottom:0; right:0; transform: scale(-1); }
 
-    /* ── MAIN LAYOUT ── */
+    /* ── STAGE ── */
     .stage {
       position: relative; z-index: 2;
-      width: 100%; height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0;
+      height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2px;
     }
 
     /* ── HEADER ── */
-    .header {
-      text-align: center;
-      margin-bottom: 10px;
-      animation: fadeDown 1s ease both;
-    }
-    .law-badge {
+    .header { text-align: center; margin-bottom: 6px; animation: fadeDown .9s ease both; }
+    .badge {
       display: inline-block;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 11px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
+      font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
       color: var(--gold);
-      border: 1px solid rgba(201,168,76,0.3);
-      padding: 4px 16px;
-      margin-bottom: 14px;
+      border: 1px solid rgba(201,168,76,.3);
+      padding: 3px 14px; margin-bottom: 12px;
     }
     .name-hi {
       font-family: 'Yatra One', cursive;
-      font-size: clamp(28px, 5vw, 46px);
+      font-size: clamp(26px, 4.5vw, 44px);
       color: var(--gold-light);
+      text-shadow: 0 0 40px rgba(201,168,76,.45);
       line-height: 1.1;
-      letter-spacing: 1px;
-      text-shadow: 0 0 40px rgba(201,168,76,0.4);
     }
     .name-en {
       font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: clamp(13px, 2vw, 17px);
-      color: var(--text-muted);
-      letter-spacing: 3px;
-      margin-top: 4px;
+      font-style: italic; font-size: clamp(12px,1.8vw,16px);
+      color: var(--muted); letter-spacing: 3px; margin-top: 4px;
     }
 
     /* ── DIVIDER ── */
     .divider {
-      display: flex; align-items: center; gap: 10px;
-      margin: 10px 0;
-      animation: fadeIn 1.2s ease both 0.3s;
+      display: flex; align-items: center; gap: 8px;
+      margin: 8px 0; animation: fadeIn 1s ease both .3s;
     }
-    .divider-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
-    .divider-line.right { background: linear-gradient(90deg, var(--gold), transparent); }
-    .divider-gem { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+    .dl { width: 55px; height: 1px; background: linear-gradient(90deg,transparent,var(--gold)); }
+    .dl.r  { background: linear-gradient(90deg,var(--gold),transparent); }
+    .gem { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); }
+    .gem2 { width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg); opacity:.5; margin: 0 3px; }
 
-    /* ── CIRCLE BUTTON ── */
-    .circle-wrap {
-      position: relative;
-      display: flex; align-items: center; justify-content: center;
-      margin: 16px 0;
-      animation: fadeIn 1.4s ease both 0.5s;
-    }
-
-    /* Outer pulse rings */
+    /* ── PULSE RINGS ── */
+    .rings { position: relative; display: flex; align-items: center; justify-content: center; margin: 14px 0; }
     .ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(201,168,76,0.25);
-      animation: pulse-ring 3s ease-out infinite;
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(201,168,76,.22);
+      animation: pulseRing 3s ease-out infinite;
       pointer-events: none;
     }
-    .ring-1 { width: calc(var(--circle-size) + 50px); height: calc(var(--circle-size) + 50px); animation-delay: 0s; }
-    .ring-2 { width: calc(var(--circle-size) + 100px); height: calc(var(--circle-size) + 100px); animation-delay: 0.8s; }
-    .ring-3 { width: calc(var(--circle-size) + 160px); height: calc(var(--circle-size) + 160px); animation-delay: 1.6s; }
-
-    @keyframes pulse-ring {
-      0%   { transform: scale(0.92); opacity: 0.6; }
-      60%  { opacity: 0.2; }
-      100% { transform: scale(1.08); opacity: 0; }
+    .ring:nth-child(1){ width:calc(var(--circle) + 50px); height:calc(var(--circle) + 50px); animation-delay:0s; }
+    .ring:nth-child(2){ width:calc(var(--circle) + 100px); height:calc(var(--circle) + 100px); animation-delay:.8s; }
+    .ring:nth-child(3){ width:calc(var(--circle) + 160px); height:calc(var(--circle) + 160px); animation-delay:1.6s; }
+    @keyframes pulseRing {
+      0%  { transform:scale(.93); opacity:.7; }
+      60% { opacity:.2; }
+      100%{ transform:scale(1.08); opacity:0; }
     }
 
-    /* The main circle */
-    .voice-btn {
-      width: var(--circle-size);
-      height: var(--circle-size);
-      border-radius: 50%;
-      border: none; outline: none; cursor: pointer;
-      position: relative;
-      background:
-        radial-gradient(circle at 35% 35%, #3d2c0a 0%, #1a1005 60%, #0d0a05 100%);
+    /* ── MAIN CIRCLE BUTTON ── */
+    #voiceBtn {
+      width: var(--circle); height: var(--circle);
+      border-radius: 50%; border: none; outline: none;
+      cursor: pointer; position: relative; z-index: 1;
+      background: radial-gradient(circle at 35% 35%, #3d2c0a 0%, #1a1005 60%, #0d0a05 100%);
       box-shadow:
-        0 0 0 2px rgba(201,168,76,0.5),
-        0 0 0 4px rgba(201,168,76,0.15),
-        0 8px 60px rgba(201,168,76,0.2),
-        inset 0 2px 8px rgba(255,235,180,0.12),
-        inset 0 -4px 16px rgba(0,0,0,0.5);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+        0 0 0 2px rgba(201,168,76,.55),
+        0 0 0 4px rgba(201,168,76,.12),
+        0 8px 55px rgba(201,168,76,.22),
+        inset 0 2px 8px rgba(255,235,180,.1);
+      transition: transform .28s ease, box-shadow .28s ease;
       overflow: hidden;
     }
-    .voice-btn::before {
+    #voiceBtn::before {
       content: '';
       position: absolute; inset: 0; border-radius: 50%;
-      background: conic-gradient(
-        from 0deg,
-        transparent 0%, rgba(201,168,76,0.15) 25%,
-        transparent 50%, rgba(201,168,76,0.1) 75%,
-        transparent 100%
-      );
-      animation: spin 8s linear infinite;
+      background: conic-gradient(from 0deg,transparent 0%,rgba(201,168,76,.14) 25%,transparent 50%,rgba(201,168,76,.09) 75%,transparent);
+      animation: rotateSlow 9s linear infinite;
     }
-    .voice-btn:hover {
+    #voiceBtn:hover {
       transform: scale(1.04);
       box-shadow:
         0 0 0 2px var(--gold),
-        0 0 0 5px rgba(201,168,76,0.25),
-        0 12px 80px rgba(201,168,76,0.35),
-        inset 0 2px 8px rgba(255,235,180,0.18);
+        0 0 0 5px rgba(201,168,76,.24),
+        0 12px 75px rgba(201,168,76,.38),
+        inset 0 2px 8px rgba(255,235,180,.16);
     }
-    .voice-btn:active { transform: scale(0.97); }
+    #voiceBtn:active { transform: scale(.97); }
+    #voiceBtn:disabled { cursor: not-allowed; opacity: .75; }
 
-    /* Active/Listening state */
-    .voice-btn.listening {
+    /* Listening state */
+    #voiceBtn.listening {
       box-shadow:
-        0 0 0 2px var(--gold-light),
-        0 0 0 6px rgba(201,168,76,0.4),
-        0 0 80px rgba(201,168,76,0.5),
-        inset 0 2px 8px rgba(255,235,180,0.25);
+        0 0 0 2.5px var(--gold-light),
+        0 0 0 6px rgba(201,168,76,.38),
+        0 0 80px rgba(201,168,76,.55),
+        inset 0 2px 8px rgba(255,235,180,.22);
       animation: breathe 2s ease-in-out infinite;
     }
+    /* Speaking state */
+    #voiceBtn.speaking {
+      box-shadow:
+        0 0 0 2.5px #f0a84c,
+        0 0 0 6px rgba(240,168,76,.4),
+        0 0 90px rgba(240,168,76,.5),
+        inset 0 2px 8px rgba(255,200,150,.2);
+      animation: breathe 1.3s ease-in-out infinite;
+    }
     @keyframes breathe {
-      0%, 100% { transform: scale(1); }
-      50%       { transform: scale(1.03); }
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.035); }
     }
 
-    /* Circle inner content */
+    /* ── CIRCLE INNER ── */
     .btn-inner {
       position: relative; z-index: 2;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      width: 100%; height: 100%;
-      gap: 8px;
+      width: 100%; height: 100%; gap: 7px;
     }
+    .mic-svg { width: 50px; height: 50px; transition: transform .25s; }
+    #voiceBtn:hover .mic-svg { transform: scale(1.1); }
 
-    /* Mic icon SVG */
-    .mic-icon {
-      width: 52px; height: 52px;
-      transition: transform 0.3s ease;
-    }
-    .voice-btn:hover .mic-icon { transform: scale(1.1); }
-
-    .btn-label-hi {
+    .lbl-hi {
       font-family: 'Noto Sans Devanagari', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 15px; font-weight: 600;
       color: var(--gold-light);
-      letter-spacing: 0.5px;
-      text-shadow: 0 0 20px rgba(201,168,76,0.6);
+      text-shadow: 0 0 18px rgba(201,168,76,.65);
+      transition: opacity .3s;
     }
-    .btn-label-en {
+    .lbl-en {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 11px;
-      letter-spacing: 2px;
-      color: var(--text-muted);
-      text-transform: uppercase;
+      font-size: 10.5px; letter-spacing: 2px;
+      color: var(--muted); text-transform: uppercase;
+      transition: opacity .3s;
     }
 
-    /* Sound wave bars (visible when listening) */
-    .wave-bars {
+    /* Wave bars */
+    .waves {
       display: flex; align-items: center; gap: 3px;
-      height: 24px;
-      opacity: 0;
-      transition: opacity 0.3s;
+      height: 26px; opacity: 0;
+      transition: opacity .3s;
+      position: absolute;
     }
-    .voice-btn.listening .wave-bars { opacity: 1; }
-    .voice-btn.listening .btn-label-hi,
-    .voice-btn.listening .btn-label-en { display: none; }
-
     .bar {
       width: 4px; border-radius: 2px;
       background: var(--gold);
-      animation: wave-bar 1.2s ease-in-out infinite;
+      animation: waveBar 1.1s ease-in-out infinite;
     }
-    .bar:nth-child(1) { animation-delay: 0s; }
-    .bar:nth-child(2) { animation-delay: 0.15s; }
-    .bar:nth-child(3) { animation-delay: 0.3s; }
-    .bar:nth-child(4) { animation-delay: 0.15s; }
-    .bar:nth-child(5) { animation-delay: 0s; }
-
-    @keyframes wave-bar {
-      0%, 100% { height: 6px; opacity: 0.4; }
-      50%       { height: 22px; opacity: 1; }
+    .bar:nth-child(1){ animation-delay:0s; }
+    .bar:nth-child(2){ animation-delay:.15s; }
+    .bar:nth-child(3){ animation-delay:.3s; }
+    .bar:nth-child(4){ animation-delay:.15s; }
+    .bar:nth-child(5){ animation-delay:0s; }
+    @keyframes waveBar {
+      0%,100% { height:5px; opacity:.35; }
+      50%      { height:22px; opacity:1; }
     }
 
-    /* ── STATUS TEXT ── */
-    .status {
-      font-family: 'Noto Sans Devanagari', sans-serif;
-      font-size: 13px;
-      color: var(--text-muted);
-      letter-spacing: 1px;
+    #voiceBtn.listening .waves,
+    #voiceBtn.speaking  .waves { opacity: 1; }
+    #voiceBtn.listening .lbl-hi,
+    #voiceBtn.listening .lbl-en,
+    #voiceBtn.speaking  .lbl-hi,
+    #voiceBtn.speaking  .lbl-en { opacity: 0; }
+
+    /* End call button */
+    #endBtn {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(201,168,76,.35);
+      color: var(--muted);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; letter-spacing: 2px;
+      padding: 7px 22px; cursor: pointer;
+      text-transform: uppercase;
+      transition: all .3s;
+      margin-top: 4px;
+    }
+    #endBtn:hover { border-color: var(--gold); color: var(--gold); }
+    #endBtn.visible { display: inline-block; }
+
+    /* ── STATUS ── */
+    #status {
+      font-size: 12px; color: var(--muted);
+      letter-spacing: .8px; text-align: center;
+      min-height: 18px; margin-top: 6px;
+      transition: color .35s;
+      animation: fadeIn 1.5s ease both .8s;
+      padding: 0 20px;
+    }
+    #status.active   { color: var(--gold); }
+    #status.speaking-st { color: #f0a84c; }
+    #status.error    { color: #e06060; }
+
+    /* ── TRANSCRIPT ── */
+    #transcript {
+      max-width: 460px; width: 90%;
+      max-height: 75px; overflow-y: auto;
       text-align: center;
-      min-height: 20px;
-      transition: color 0.3s;
-      animation: fadeIn 1.6s ease both 0.8s;
+      font-size: 12.5px; line-height: 1.6;
+      color: var(--muted);
+      opacity: 0; transition: opacity .5s;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      scrollbar-width: none;
+      margin-top: 4px;
     }
-    .status.active { color: var(--gold); }
+    #transcript::-webkit-scrollbar { display: none; }
+    #transcript.show { opacity: 1; }
 
-    /* ── FEATURES ROW ── */
+    /* ── FEATURES ── */
     .features {
-      display: flex; gap: 28px;
-      margin-top: 20px;
+      display: flex; gap: 22px; margin-top: 16px;
       animation: fadeUp 1.2s ease both 1s;
     }
-    .feature {
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      opacity: 0.7;
-    }
-    .feature-icon { font-size: 18px; }
-    .feature-text {
-      font-size: 10px;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      font-family: 'Cormorant Garamond', serif;
+    .feat { display: flex; flex-direction: column; align-items: center; gap: 3px; opacity: .65; }
+    .feat-icon { font-size: 17px; }
+    .feat-txt {
+      font-size: 9px; letter-spacing: 1px; color: var(--muted);
+      text-transform: uppercase; font-family: 'Cormorant Garamond', serif;
     }
 
     /* ── FOOTER ── */
     .footer {
-      position: fixed; bottom: 20px; left: 0; right: 0;
+      position: fixed; bottom: 16px; left: 0; right: 0;
       text-align: center;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 12px;
-      color: rgba(184,160,122,0.4);
-      letter-spacing: 2px;
-      z-index: 2;
+      font-size: 11px; color: rgba(184,160,122,.35);
+      letter-spacing: 2px; z-index: 2;
     }
 
     /* ── ANIMATIONS ── */
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(18px)}  to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn   { from{opacity:0} to{opacity:1} }
 
-    /* ── MODAL OVERLAY ── */
-    .modal-overlay {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(0,0,0,0.85);
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.4s ease;
-    }
-    .modal-overlay.open { opacity: 1; pointer-events: all; }
-    .modal {
-      background: var(--dark);
-      border: 1px solid rgba(201,168,76,0.3);
-      border-radius: 4px;
-      padding: 40px;
-      max-width: 440px; width: 90%;
-      text-align: center;
-      box-shadow: 0 0 60px rgba(201,168,76,0.15);
-      transform: scale(0.95);
-      transition: transform 0.4s ease;
-    }
-    .modal-overlay.open .modal { transform: scale(1); }
-    .modal h2 {
-      font-family: 'Yatra One', cursive;
-      font-size: 22px; color: var(--gold-light);
-      margin-bottom: 8px;
-    }
-    .modal p {
-      font-size: 14px; color: var(--text-muted);
-      line-height: 1.7; margin-bottom: 24px;
-    }
-    .modal-btn {
-      display: inline-block;
-      padding: 12px 32px;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      background: transparent;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 14px; letter-spacing: 2px;
-      cursor: pointer;
-      text-transform: uppercase;
-      transition: all 0.3s;
-      margin: 0 6px;
-    }
-    .modal-btn:hover { background: var(--gold); color: var(--deep); }
-    .modal-btn.primary { background: var(--gold); color: var(--deep); }
-    .modal-btn.primary:hover { background: var(--gold-light); }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 480px) {
-      :root { --circle-size: 200px; }
-      .features { gap: 18px; }
-      .name-hi { font-size: 28px; }
+    /* ── MOBILE ── */
+    @media(max-width:480px){
+      :root{ --circle:195px; }
+      .features{ gap:14px; }
+      .name-hi{ font-size:26px; }
+      .mandala{ width:380px; height:380px; }
     }
   </style>
 </head>
 <body>
 
-<!-- Background -->
+<!-- BG -->
 <div class="bg"></div>
 
-<!-- Mandala SVG -->
+<!-- Mandala -->
 <svg class="mandala" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="200" cy="200" r="190" stroke="#c9a84c" stroke-width="0.5"/>
-  <circle cx="200" cy="200" r="160" stroke="#c9a84c" stroke-width="0.5"/>
-  <circle cx="200" cy="200" r="130" stroke="#c9a84c" stroke-width="0.5"/>
-  <circle cx="200" cy="200" r="100" stroke="#c9a84c" stroke-width="0.5"/>
-  <circle cx="200" cy="200" r="70" stroke="#c9a84c" stroke-width="0.5"/>
-  <circle cx="200" cy="200" r="40" stroke="#c9a84c" stroke-width="0.5"/>
-  <g stroke="#c9a84c" stroke-width="0.4">
-    <line x1="200" y1="10" x2="200" y2="390"/>
-    <line x1="10" y1="200" x2="390" y2="200"/>
-    <line x1="65" y1="65" x2="335" y2="335"/>
-    <line x1="335" y1="65" x2="65" y2="335"/>
-    <line x1="20" y1="130" x2="380" y2="270"/>
-    <line x1="130" y1="20" x2="270" y2="380"/>
-    <line x1="380" y1="130" x2="20" y2="270"/>
-    <line x1="270" y1="20" x2="130" y2="380"/>
+  <circle cx="200" cy="200" r="192" stroke="#c9a84c" stroke-width=".5"/>
+  <circle cx="200" cy="200" r="162" stroke="#c9a84c" stroke-width=".5"/>
+  <circle cx="200" cy="200" r="132" stroke="#c9a84c" stroke-width=".5"/>
+  <circle cx="200" cy="200" r="102" stroke="#c9a84c" stroke-width=".5"/>
+  <circle cx="200" cy="200" r="72"  stroke="#c9a84c" stroke-width=".5"/>
+  <circle cx="200" cy="200" r="42"  stroke="#c9a84c" stroke-width=".5"/>
+  <g stroke="#c9a84c" stroke-width=".4">
+    <line x1="200" y1="8" x2="200" y2="392"/>
+    <line x1="8" y1="200" x2="392" y2="200"/>
+    <line x1="62" y1="62" x2="338" y2="338"/>
+    <line x1="338" y1="62" x2="62" y2="338"/>
+    <line x1="18" y1="128" x2="382" y2="272"/>
+    <line x1="128" y1="18" x2="272" y2="382"/>
+    <line x1="382" y1="128" x2="18" y2="272"/>
+    <line x1="272" y1="18" x2="128" y2="382"/>
   </g>
-  <!-- Petal-like shapes -->
-  <g fill="none" stroke="#c9a84c" stroke-width="0.5">
-    <ellipse cx="200" cy="130" rx="15" ry="30"/>
-    <ellipse cx="200" cy="270" rx="15" ry="30"/>
-    <ellipse cx="130" cy="200" rx="30" ry="15"/>
-    <ellipse cx="270" cy="200" rx="30" ry="15"/>
-    <ellipse cx="147" cy="147" rx="12" ry="25" transform="rotate(45 147 147)"/>
-    <ellipse cx="253" cy="147" rx="12" ry="25" transform="rotate(-45 253 147)"/>
-    <ellipse cx="147" cy="253" rx="12" ry="25" transform="rotate(-45 147 253)"/>
-    <ellipse cx="253" cy="253" rx="12" ry="25" transform="rotate(45 253 253)"/>
+  <g fill="none" stroke="#c9a84c" stroke-width=".5">
+    <ellipse cx="200" cy="128" rx="14" ry="28"/>
+    <ellipse cx="200" cy="272" rx="14" ry="28"/>
+    <ellipse cx="128" cy="200" rx="28" ry="14"/>
+    <ellipse cx="272" cy="200" rx="28" ry="14"/>
+    <ellipse cx="146" cy="146" rx="11" ry="22" transform="rotate(45 146 146)"/>
+    <ellipse cx="254" cy="146" rx="11" ry="22" transform="rotate(-45 254 146)"/>
+    <ellipse cx="146" cy="254" rx="11" ry="22" transform="rotate(-45 146 254)"/>
+    <ellipse cx="254" cy="254" rx="11" ry="22" transform="rotate(45 254 254)"/>
   </g>
 </svg>
 
 <!-- Corner ornaments -->
-<svg class="ornament ornament-tl" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M0 0 L140 0 L0 140 Z" fill="rgba(201,168,76,0.05)"/>
-  <path d="M0 0 L60 0 L0 60 Z" fill="rgba(201,168,76,0.1)"/>
-  <line x1="0" y1="20" x2="20" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
-  <line x1="0" y1="40" x2="40" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
-  <line x1="0" y1="60" x2="60" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
-  <line x1="0" y1="80" x2="80" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
-  <line x1="0" y1="100" x2="100" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
+<svg class="orn orn-tl" viewBox="0 0 130 130" fill="none">
+  <path d="M0 0L130 0L0 130Z" fill="rgba(201,168,76,.04)"/>
+  <line x1="0" y1="18" x2="18" y2="0" stroke="#c9a84c" stroke-width=".5"/>
+  <line x1="0" y1="36" x2="36" y2="0" stroke="#c9a84c" stroke-width=".5"/>
+  <line x1="0" y1="54" x2="54" y2="0" stroke="#c9a84c" stroke-width=".5"/>
+  <line x1="0" y1="72" x2="72" y2="0" stroke="#c9a84c" stroke-width=".5"/>
+  <line x1="0" y1="90" x2="90" y2="0" stroke="#c9a84c" stroke-width=".5"/>
 </svg>
-<svg class="ornament ornament-tr" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M0 0 L140 0 L0 140 Z" fill="rgba(201,168,76,0.05)"/>
-  <path d="M0 0 L60 0 L0 60 Z" fill="rgba(201,168,76,0.1)"/>
-  <line x1="0" y1="20" x2="20" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
-  <line x1="0" y1="40" x2="40" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
-  <line x1="0" y1="60" x2="60" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
-  <line x1="0" y1="80" x2="80" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
+<svg class="orn orn-tr" viewBox="0 0 130 130" fill="none">
+  <path d="M0 0L130 0L0 130Z" fill="rgba(201,168,76,.04)"/>
+  <line x1="0" y1="18" x2="18" y2="0" stroke="#c9a84c" stroke-width=".5"/>
+  <line x1="0" y1="36" x2="36" y2="0" stroke="#c9a84c" stroke-width=".5"/>
+  <line x1="0" y1="54" x2="54" y2="0" stroke="#c9a84c" stroke-width=".5"/>
+  <line x1="0" y1="72" x2="72" y2="0" stroke="#c9a84c" stroke-width=".5"/>
 </svg>
-<svg class="ornament ornament-bl" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M0 0 L140 0 L0 140 Z" fill="rgba(201,168,76,0.05)"/>
-  <line x1="0" y1="20" x2="20" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
-  <line x1="0" y1="40" x2="40" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
-  <line x1="0" y1="60" x2="60" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
-  <line x1="0" y1="80" x2="80" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
+<svg class="orn orn-bl" viewBox="0 0 130 130" fill="none">
+  <path d="M0 0L130 0L0 130Z" fill="rgba(201,168,76,.04)"/>
+  <line x1="0" y1="18" x2="18" y2="0" stroke="#c9a84c" stroke-width=".5"/>
+  <line x1="0" y1="36" x2="36" y2="0" stroke="#c9a84c" stroke-width=".5"/>
+  <line x1="0" y1="54" x2="54" y2="0" stroke="#c9a84c" stroke-width=".5"/>
 </svg>
-<svg class="ornament ornament-br" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M0 0 L140 0 L0 140 Z" fill="rgba(201,168,76,0.05)"/>
-  <line x1="0" y1="20" x2="20" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
-  <line x1="0" y1="40" x2="40" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
-  <line x1="0" y1="60" x2="60" y2="0" stroke="#c9a84c" stroke-width="0.5"/>
+<svg class="orn orn-br" viewBox="0 0 130 130" fill="none">
+  <path d="M0 0L130 0L0 130Z" fill="rgba(201,168,76,.04)"/>
+  <line x1="0" y1="18" x2="18" y2="0" stroke="#c9a84c" stroke-width=".5"/>
+  <line x1="0" y1="36" x2="36" y2="0" stroke="#c9a84c" stroke-width=".5"/>
 </svg>
 
-<!-- Main Stage -->
+<!-- ══ STAGE ══ -->
 <div class="stage">
 
   <!-- Header -->
   <div class="header">
-    <div class="law-badge">⚖ Advocate · Legal Counsel · न्यायालय</div>
+    <div class="badge">⚖ Advocate · Legal Counsel · न्यायालय</div>
     <div class="name-hi">चेरिश जैन</div>
     <div class="name-en">Cherish Jain &nbsp;·&nbsp; AI Legal Voice Assistant</div>
   </div>
 
-  <!-- Gold Divider -->
+  <!-- Divider -->
   <div class="divider">
-    <div class="divider-line"></div>
-    <div class="divider-gem"></div>
-    <div class="divider-gem" style="margin: 0 4px; opacity:0.5; width:4px;height:4px;"></div>
-    <div class="divider-gem"></div>
-    <div class="divider-line right"></div>
+    <div class="dl"></div>
+    <div class="gem"></div><div class="gem2"></div><div class="gem"></div>
+    <div class="dl r"></div>
   </div>
 
-  <!-- Voice Circle Button -->
-  <div class="circle-wrap">
-    <div class="ring ring-1"></div>
-    <div class="ring ring-2"></div>
-    <div class="ring ring-3"></div>
+  <!-- Circle with pulse rings -->
+  <div class="rings">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
 
-    <button class="voice-btn" id="voiceBtn" onclick="startCall()" aria-label="Cherish Jain से बात करें">
+    <button id="voiceBtn" aria-label="Cherish Jain se baat karein">
       <div class="btn-inner">
+
         <!-- Mic SVG -->
-        <svg class="mic-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="18" y="4" width="16" height="26" rx="8" fill="none" stroke="#c9a84c" stroke-width="2"/>
-          <path d="M10 26c0 8.837 7.163 16 16 16s16-7.163 16-16" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
+        <svg class="mic-svg" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="4" width="16" height="26" rx="8" stroke="#c9a84c" stroke-width="2" fill="none"/>
+          <path d="M10 26c0 8.84 7.16 16 16 16s16-7.16 16-16" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
           <line x1="26" y1="42" x2="26" y2="50" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
           <line x1="18" y1="50" x2="34" y2="50" stroke="#c9a84c" stroke-width="2" stroke-linecap="round"/>
-          <!-- Inner detail -->
-          <rect x="22" y="10" width="8" height="2" rx="1" fill="rgba(201,168,76,0.4)"/>
-          <rect x="22" y="15" width="8" height="2" rx="1" fill="rgba(201,168,76,0.4)"/>
-          <rect x="22" y="20" width="8" height="2" rx="1" fill="rgba(201,168,76,0.4)"/>
+          <rect x="22" y="10" width="8" height="1.5" rx="1" fill="rgba(201,168,76,.45)"/>
+          <rect x="22" y="15" width="8" height="1.5" rx="1" fill="rgba(201,168,76,.45)"/>
+          <rect x="22" y="20" width="8" height="1.5" rx="1" fill="rgba(201,168,76,.45)"/>
         </svg>
 
-        <div class="btn-label-hi">बात करें</div>
-        <div class="btn-label-en">Tap to Talk</div>
+        <div class="lbl-hi">बात करें</div>
+        <div class="lbl-en">Tap to Talk</div>
 
-        <!-- Wave bars (shown when active) -->
-        <div class="wave-bars">
+        <!-- Animated wave bars shown when active -->
+        <div class="waves">
           <div class="bar"></div>
           <div class="bar"></div>
           <div class="bar"></div>
           <div class="bar"></div>
           <div class="bar"></div>
         </div>
+
       </div>
     </button>
   </div>
 
-  <!-- Status -->
-  <div class="status" id="statusText">
-    क्लिक करें और कानूनी सहायता पाएं &nbsp;·&nbsp; Click to get legal help
-  </div>
+  <!-- End call button -->
+  <button id="endBtn" onclick="endCall()">✕ &nbsp;बात समाप्त करें · End Call</button>
 
-  <!-- Features -->
+  <!-- Status line -->
+  <div id="status">बड़े वृत्त पर क्लिक करें और बात शुरू करें &nbsp;·&nbsp; Click the circle to begin</div>
+
+  <!-- Live transcript -->
+  <div id="transcript"></div>
+
+  <!-- Features row -->
   <div class="features">
-    <div class="feature">
-      <div class="feature-icon">🇮🇳</div>
-      <div class="feature-text">हिंदी</div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🇬🇧</div>
-      <div class="feature-text">English</div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">⚖️</div>
-      <div class="feature-text">Indian Law</div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">📅</div>
-      <div class="feature-text">Appointment</div>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🔒</div>
-      <div class="feature-text">Confidential</div>
-    </div>
+    <div class="feat"><div class="feat-icon">🇮🇳</div><div class="feat-txt">हिंदी</div></div>
+    <div class="feat"><div class="feat-icon">🇬🇧</div><div class="feat-txt">English</div></div>
+    <div class="feat"><div class="feat-icon">⚖️</div><div class="feat-txt">Indian Law</div></div>
+    <div class="feat"><div class="feat-icon">📅</div><div class="feat-txt">Appointment</div></div>
+    <div class="feat"><div class="feat-icon">🔒</div><div class="feat-txt">Confidential</div></div>
   </div>
 
 </div>
@@ -535,79 +442,165 @@
 <!-- Footer -->
 <div class="footer">© Advocate Cherish Jain · सर्वाधिकार सुरक्षित · All Rights Reserved</div>
 
-<!-- Confirmation Modal -->
-<div class="modal-overlay" id="modal">
-  <div class="modal">
-    <h2>नमस्ते! 🙏</h2>
-    <p>
-      आप <strong style="color:var(--gold-light)">Cherish Jain</strong> — Advocate Cherish Jain की AI Voice Assistant से बात करने वाले हैं।<br/><br/>
-      कृपया माइक्रोफ़ोन की अनुमति दें और हिंदी या English में बात करें।<br/>
-      <span style="font-size:12px; color:rgba(184,160,122,0.6);">Your conversation is private & confidential.</span>
-    </p>
-    <button class="modal-btn primary" onclick="confirmCall()">✓ &nbsp;शुरू करें · Start</button>
-    <button class="modal-btn" onclick="closeModal()">✕ &nbsp;रद्द करें</button>
-  </div>
-</div>
-
+<!-- ══════════════════════════════════════════════════════
+     VAPI WEB SDK — in-page voice, no popup, no redirect
+     ══════════════════════════════════════════════════════ -->
 <script>
-  const VAPI_URL = "https://vapi.ai?demo=true&shareKey=599ccee0-fc7e-4b05-b3fc-eb49291e97f4&assistantId=b088d25e-d8c7-4f63-ba38-5e157a29844e";
+  /* ── Credentials ── */
+  const PUBLIC_KEY   = "599ccee0-fc7e-4b05-b3fc-eb49291e97f4";
+  const ASSISTANT_ID = "b088d25e-d8c7-4f63-ba38-5e157a29844e";
 
-  function startCall() {
-    document.getElementById('modal').classList.add('open');
+  /* ── DOM refs ── */
+  const btn          = document.getElementById('voiceBtn');
+  const endBtn       = document.getElementById('endBtn');
+  const statusEl     = document.getElementById('status');
+  const transcriptEl = document.getElementById('transcript');
+
+  let vapi       = null;
+  let callActive = false;
+
+  /* ── Helpers ── */
+  function setStatus(msg, cls) {
+    statusEl.innerHTML = msg;
+    statusEl.className = cls || '';
   }
 
-  function closeModal() {
-    document.getElementById('modal').classList.remove('open');
+  function setCircle(state) {
+    btn.classList.remove('listening', 'speaking');
+    if (state) btn.classList.add(state);
   }
 
-  function confirmCall() {
-    closeModal();
-    const btn = document.getElementById('voiceBtn');
-    const status = document.getElementById('statusText');
+  function appendLine(role, text) {
+    transcriptEl.classList.add('show');
+    const p = document.createElement('p');
+    p.style.margin = '1px 0';
+    p.style.color  = role === 'assistant' ? '#f0d080' : '#b8a07a';
+    p.textContent  = (role === 'assistant' ? '🤖 ' : '👤 ') + text;
+    transcriptEl.appendChild(p);
+    transcriptEl.scrollTop = transcriptEl.scrollHeight;
+    while (transcriptEl.children.length > 5) transcriptEl.removeChild(transcriptEl.firstChild);
+  }
 
-    // Set to listening state
-    btn.classList.add('listening');
-    status.textContent = '🔴 Cherish Jain से जुड़ रहे हैं... Connecting...';
-    status.classList.add('active');
+  /* ── Load Vapi SDK dynamically ── */
+  function loadSDK() {
+    return new Promise((resolve, reject) => {
+      // Try if already loaded
+      if (window.Vapi) { resolve(window.Vapi); return; }
 
-    // Open Vapi in popup
-    const w = 420, h = 680;
-    const left = (screen.width - w) / 2;
-    const top  = (screen.height - h) / 2;
-    const popup = window.open(
-      VAPI_URL,
-      'CherishJainAgent',
-      `width=${w},height=${h},top=${top},left=${left},resizable=yes,scrollbars=yes`
-    );
-
-    // Watch for popup close
-    const check = setInterval(() => {
-      if (!popup || popup.closed) {
-        clearInterval(check);
-        btn.classList.remove('listening');
-        status.textContent = 'बात समाप्त हुई · Call ended — धन्यवाद!';
-        status.classList.remove('active');
-        setTimeout(() => {
-          status.textContent = 'क्लिक करें और कानूनी सहायता पाएं · Click to get legal help';
-        }, 4000);
+      function tryLoad(src, next) {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload  = () => {
+          // SDK may expose as window.Vapi or window.VapiWeb
+          const VapiClass = window.Vapi || window.VapiWeb;
+          if (VapiClass) resolve(VapiClass);
+          else if (next) tryLoad(next, null);
+          else reject(new Error('Vapi class not found after load'));
+        };
+        s.onerror = () => {
+          if (next) tryLoad(next, null);
+          else reject(new Error('All CDN attempts failed'));
+        };
+        document.head.appendChild(s);
       }
-    }, 1000);
 
-    // Fallback: if popup blocked, redirect
-    if (!popup || popup.closed || typeof popup.closed === 'undefined') {
-      window.location.href = VAPI_URL;
+      tryLoad(
+        'https://cdn.jsdelivr.net/npm/@vapi-ai/web/dist/vapi.umd.cjs',
+        'https://unpkg.com/@vapi-ai/web/dist/vapi.umd.cjs'
+      );
+    });
+  }
+
+  /* ── Start call ── */
+  async function startCall() {
+    if (callActive) { endCall(); return; }
+
+    btn.disabled = true;
+    setStatus('⏳ जोड़ा जा रहा है… &nbsp;·&nbsp; Connecting…', 'active');
+
+    try {
+      const VapiClass = await loadSDK();
+      vapi = new VapiClass(PUBLIC_KEY);
+
+      /* Events */
+      vapi.on('call-start', () => {
+        callActive = true;
+        btn.disabled = false;
+        setCircle('listening');
+        setStatus('🟢 Cherish Jain सुन रही हैं — बोलिए! &nbsp;·&nbsp; Listening…', 'active');
+        endBtn.classList.add('visible');
+        transcriptEl.innerHTML = '';
+      });
+
+      vapi.on('call-end', () => {
+        callActive = false;
+        btn.disabled = false;
+        setCircle('');
+        endBtn.classList.remove('visible');
+        setStatus('बात समाप्त — धन्यवाद! &nbsp;·&nbsp; Call ended. Thank you!', '');
+        setTimeout(() => {
+          setStatus('बड़े वृत्त पर क्लिक करें और बात शुरू करें &nbsp;·&nbsp; Click the circle to begin', '');
+          transcriptEl.classList.remove('show');
+        }, 5000);
+      });
+
+      vapi.on('speech-start', () => {
+        setCircle('speaking');
+        setStatus('💬 Cherish Jain बोल रही हैं… &nbsp;·&nbsp; Speaking…', 'speaking-st');
+      });
+
+      vapi.on('speech-end', () => {
+        setCircle('listening');
+        setStatus('🟢 आपकी बारी — बोलिए! &nbsp;·&nbsp; Your turn, speak!', 'active');
+      });
+
+      vapi.on('message', (msg) => {
+        if (msg.type === 'transcript' && msg.transcriptType === 'final') {
+          appendLine(msg.role, msg.transcript);
+        }
+      });
+
+      vapi.on('error', (err) => {
+        console.error('Vapi error:', err);
+        callActive = false;
+        btn.disabled = false;
+        setCircle('');
+        endBtn.classList.remove('visible');
+        setStatus('❌ त्रुटि हुई। पुनः प्रयास करें। &nbsp;·&nbsp; Error. Please retry.', 'error');
+      });
+
+      /* Start the call */
+      await vapi.start(ASSISTANT_ID);
+
+    } catch (err) {
+      console.error('startCall error:', err);
+      btn.disabled = false;
+      setCircle('');
+      setStatus('❌ SDK लोड नहीं हुई। Internet जांचें। &nbsp;·&nbsp; SDK failed.', 'error');
     }
   }
 
-  // Close modal on overlay click
-  document.getElementById('modal').addEventListener('click', function(e) {
-    if (e.target === this) closeModal();
-  });
+  /* ── End call ── */
+  function endCall() {
+    if (vapi) { try { vapi.stop(); } catch(e){} }
+    callActive = false;
+    btn.disabled = false;
+    setCircle('');
+    endBtn.classList.remove('visible');
+    setStatus('बात समाप्त — धन्यवाद! &nbsp;·&nbsp; Call ended. Thank you!', '');
+    setTimeout(() => {
+      setStatus('बड़े वृत्त पर क्लिक करें और बात शुरू करें &nbsp;·&nbsp; Click the circle to begin', '');
+      transcriptEl.classList.remove('show');
+    }, 4000);
+  }
 
-  // Keyboard support
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeModal();
-    if (e.key === 'Enter' && document.getElementById('modal').classList.contains('open')) confirmCall();
+  /* ── Bind ── */
+  btn.addEventListener('click', startCall);
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && e.target === document.body) {
+      e.preventDefault();
+      callActive ? endCall() : startCall();
+    }
   });
 </script>
 
